@@ -4,262 +4,255 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>registration form</title>
+    <title>Registration Form</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
-            font-size: 16px;
+            background-color: #f4f7fb;
+            margin: 0;
+            padding: 20px;
         }
 
         .container {
             width: 780px;
             max-width: 95%;
-            margin: 10px auto;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1b4f72;
         }
 
         fieldset {
             border: 2px solid #b6d5f5;
-            border-radius: 5px;
-            padding: 15px 20px;
-            margin-bottom: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            padding: 15px;
         }
 
         legend {
-            text-align: center;
             font-weight: bold;
-            padding: 0 5px;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 200px 245px;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 6px;
+            color: #1b4f72;
         }
 
         label {
-            font-weight: normal;
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
         }
 
-        input[type="text"],
-        input[type="password"],
-        input[type="date"],
-        select {
+        input, select {
             width: 100%;
-            height: 40px;
-            box-sizing: border-box;
-            border: 2px solid #b6d5f5;
+            padding: 9px;
+            margin-top: 5px;
+            border: 1px solid #aaa;
             border-radius: 5px;
-            padding: 7px;
-            font-size: 16px;
-            background-color: white;
+            box-sizing: border-box;
         }
 
         .gender {
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .gender label {
+            display: inline-block;
+            margin-right: 20px;
         }
 
         .gender input {
-            width: 20px;
-            height: 20px;
+            width: auto;
         }
 
-        .security {
-            width: 470px;
-            max-width: 100%;
-            margin-left: auto;
-            margin-right: auto;
+        .error {
+            border: 2px solid red !important;
+            background-color: #fff0f0 !important;
         }
 
-        .security .form-row {
-            grid-template-columns: 160px 245px;
+        .gender.error {
+            border: 2px solid red;
+            border-radius: 5px;
+            padding: 8px;
+        }
+
+        #errorMessage {
+            color: red;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        #successMessage {
+            color: green;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        #formReminder {
+            text-align: center;
+            color: #d9534f;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #fff0f0;
+            border-radius: 5px;
         }
 
         .buttons {
-            text-align: center;
-            margin-top: 5px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
         }
 
         button {
-            background-color: #299bd8;
-            color: white;
+            padding: 12px 25px;
             border: none;
-            padding: 10px 16px;
-            margin: 0 4px;
-            font-size: 17px;
-            font-weight: bold;
-            border-radius: 3px;
+            border-radius: 5px;
+            background-color: #1b4f72;
+            color: white;
             cursor: pointer;
+            font-size: 15px;
         }
 
         button:hover {
-            background-color: #167bb5;
+            background-color: #2874a6;
         }
 
         @media (max-width: 550px) {
-            .form-row,
-            .security .form-row {
-                grid-template-columns: 1fr;
-                gap: 5px;
+            .container {
+                width: 95%;
+                padding: 12px;
             }
 
-            .security {
-                width: 100%;
+            .buttons {
+                flex-direction: column;
             }
         }
     </style>
 </head>
 
 <body>
-    <hr>
-
-<a href="index.html">Home</a> |
-<a href="about.html">About Me</a> |
-<a href="education.html">Education</a> |
-<a href="skills.html">Skills & Projects</a> |
-<a href="email.html">Email</a> |
-<a href="form.html">Login form</a> |
-<a href="table.html">Table</a>
-
-<hr>
 
 <div class="container">
 
-    <form action="#" method="post">
+    <h2>REGISTRATION FORM</h2>
 
-        <!-- PERSONAL INFORMATION -->
+    <form id="registrationForm" action="#" method="post">
+
+        <p id="errorMessage" role="alert"></p>
+        <p id="successMessage" role="status"></p>
+
         <fieldset>
             <legend>Personal Information</legend>
 
-            <div class="form-row">
-                <label for="surname">Sur Name</label>
-                <input type="text" id="surname" name="surname">
+            <label for="surname">Surname</label>
+            <input type="text" id="surname" name="surname">
+
+            <label for="firstname">First Name</label>
+            <input type="text" id="firstname" name="firstname">
+
+            <label for="othernames">Other Names</label>
+            <input type="text" id="othernames" name="othernames">
+
+            <label>Gender</label>
+            <div class="gender">
+                <label>
+                    <input type="radio" name="gender" value="Male">
+                    Male
+                </label>
+
+                <label>
+                    <input type="radio" name="gender" value="Female">
+                    Female
+                </label>
             </div>
 
-            <div class="form-row">
-                <label for="firstname">First Name</label>
-                <input type="text" id="firstname" name="firstname">
-            </div>
+            <label for="marital">Marital Status</label>
+            <select id="marital" name="marital">
+                <option value="">Select marital status</option>
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+                <option value="Divorced">Divorced</option>
+                <option value="Widowed">Widowed</option>
+            </select>
 
-            <div class="form-row">
-                <label for="othernames">Other Names</label>
-                <input type="text" id="othernames" name="othernames">
-            </div>
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob">
 
-            <div class="form-row">
-                <label>Gender</label>
-                <div class="gender">
-                    <input type="radio" id="male"
-                           name="gender" value="Male">
-                    <label for="male">Male</label>
+            <label for="birthplace">Place of Birth</label>
+            <input type="text" id="birthplace" name="birthplace">
 
-                    <input type="radio" id="female"
-                           name="gender" value="Female">
-                    <label for="female">Female</label>
-                </div>
-            </div>
+            <label for="mother">Mother's Name</label>
+            <input type="text" id="mother" name="mother">
 
-            <div class="form-row">
-                <label for="marital">Marital Status</label>
-                <select id="marital" name="marital">
-                    <option value="">Select - Status</option>
-                    <option>Single</option>
-                    <option>Married</option>
-                    <option>Divorced</option>
-                    <option>Widowed</option>
-                </select>
-            </div>
+            <label for="father">Father's Name</label>
+            <input type="text" id="father" name="father">
 
-            <div class="form-row">
-                <label for="dob">Date of Birth</label>
-                <input type="date" id="dob" name="dob">
-            </div>
+            <label for="dependants">Number of Dependants</label>
+            <select id="dependants" name="dependants">
+                <option value="">Select number</option>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+            </select>
 
-            <div class="form-row">
-                <label for="birthplace">Place of Birth</label>
-                <input type="text" id="birthplace" name="birthplace">
-            </div>
+            <label for="education">Education Level</label>
+            <input type="text" id="education" name="education">
 
-            <div class="form-row">
-                <label for="mother">Mothers Name</label>
-                <input type="text" id="mother" name="mother">
-            </div>
-
-            <div class="form-row">
-                <label for="father">fathers Name</label>
-                <input type="text" id="father" name="father">
-            </div>
-
-            <div class="form-row">
-                <label for="dependants">number of Dependants</label>
-                <select id="dependants" name="dependants">
-                    <option value="">Select - No of Dependants</option>
-                    <option>0</option>
-                    <option>1</option>
-                    <option>2</option>
-                </select>
-            </div>
-
-            <div class="form-row">
-                <label for="education">level of Education</label>
-                <input type="text" id="education" name="education">
-            </div>
         </fieldset>
 
-        <!-- SECURITY INFORMATION -->
-        <fieldset class="security">
+        <fieldset>
             <legend>Security Information</legend>
 
-            <div class="form-row">
-                <label for="username">UserName</label>
-                <input type="text" id="username" name="username">
-            </div>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username">
 
-            <div class="form-row">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password">
-            </div>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password">
 
-            <div class="form-row">
-                <label for="confirm">Re-type Password</label>
-                <input type="password" id="confirm" name="confirm">
-            </div>
+            <label for="confirm">Confirm Password</label>
+            <input type="password" id="confirm" name="confirm">
 
-            <div class="form-row">
-                <label for="question">Security Question</label>
-                <select id="question" name="question">
-                    <option value="">Select - Question</option>
-                    <option>What is your mother's maiden name?</option>
-                    <option>What is your favourite colour?</option>
-                    <option>What was the name of your first school?</option>
-                    <option>What is your favourite food?</option>
-                </select>
-            </div>
+            <label for="question">Security Question</label>
+            <select id="question" name="question">
+                <option value="">Select a security question</option>
+                <option value="pet">What was your first pet's name?</option>
+                <option value="school">What was your primary school?</option>
+                <option value="city">Which town were you born in?</option>
+            </select>
 
-            <div class="form-row">
-                <label for="answer">Answer</label>
-                <input type="text" id="answer" name="answer">
-            </div>
+            <label for="answer">Security Answer</label>
+            <input type="text" id="answer" name="answer">
+
         </fieldset>
 
-        <!-- NAVIGATION BUTTONS -->
+        <p id="formReminder">
+            Please fill in all required fields before proceeding.
+        </p>
+
         <div class="buttons">
+
             <button type="button" onclick="history.back()">
                 Previous
             </button>
 
-            <button type="button"
-                    onclick="alert('Next page can be added here.')">
+            <button type="button" id="nextButton">
                 Next
             </button>
+
         </div>
 
     </form>
 
 </div>
+
+<script src="js/validation.js"></script>
 
 </body>
 </html>
